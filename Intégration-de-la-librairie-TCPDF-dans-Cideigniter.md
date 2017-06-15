@@ -38,3 +38,21 @@ class Pdf extends TCPDF
         $this->Cell(0, 10, 'Page '.$this->getAliasNumPage().'/'.$this->getAliasNbPages(), 0, false, 'C', 0, '', 0, false, 'T', 'M');
     }
 ```
+* dans le contrôleur:
+```
+        $this->load->library('Pdf');
+
+        $pdf = new Pdf('P', 'mm', 'A4', true, 'UTF-8', false, false);
+        $pdf->SetTitle('Mon PDF');
+        $pdf->SetHeaderMargin(30);
+        $pdf->SetTopMargin(20);
+        $pdf->setFooterMargin(20);
+        $pdf->SetAutoPageBreak(true);
+        $pdf->SetAuthor('Author');
+        $pdf->SetDisplayMode('real', 'default');
+
+        $pdf->AddPage();
+
+        $pdf->Write(5, 'Exemple de création de pdf');
+        $pdf->Output('My-File-Name.pdf', 'I');
+```
