@@ -3,7 +3,8 @@
 * Décompresser dans application/libraries
 * créer fichier Pdf.php
 * insérer le code:
-`<?php if ( ! defined('BASEPATH')) exit('No direct script access allowed');
+```
+<?php if ( ! defined('BASEPATH')) exit('No direct script access allowed');
 
 require_once dirname(__FILE__) . '/tcpdf/tcpdf.php';
 
@@ -35,4 +36,5 @@ class Pdf extends TCPDF
         $this->SetFont('helvetica', 'I', 8);
         // Page number
         $this->Cell(0, 10, 'Page '.$this->getAliasNumPage().'/'.$this->getAliasNbPages(), 0, false, 'C', 0, '', 0, false, 'T', 'M');
-    }`
+    }
+```
